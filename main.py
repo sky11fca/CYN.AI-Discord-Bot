@@ -15,7 +15,7 @@ intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
 
-bot = commands.Bot(command_prefix="!", intents=intents)
+bot = commands.Bot(command_prefix="/", intents=intents)
 
 parsed_lines = [];
 with open("./public/json/cyn-string.json") as fd:
@@ -27,15 +27,12 @@ async def on_message(message):
     if message.author.bot:
         return
 
-    if message.content.startswith("!"):
-        return
-
-    text = random.choice(parsed_lines)
-    
-    await message.channel.send(text)
+    if not message.content.startswith("/"):
+        text = random.choice(parsed_lines)
+        await message.channel.send(text)
     await bot.process_commands(message)
 
-@bot.command()
+@bot.command(name='enrique')
 async def enrique(ctx):
     await ctx.channel.send("ENRIQUE!!! :speaking_head: :speaking_head: :speaking_head:")
 
